@@ -2,7 +2,7 @@
 #include "drivers/gpio.h"
 #include "drivers/rcc.h"
 
-void I2C1_GpioInit(void)
+void I2C1_init(void)
 {
     RCC_AHB1_Enable(RCC_GPIOB); 
     RCC_APB1_Enable(RCC_I2C1); 
@@ -20,4 +20,15 @@ void I2C1_GpioInit(void)
 
     cfg.pin = 7U;                    /* PB7 = SDA */
     GPIO_Init(GPIOB, &cfg);
+
+    I2C1->CR1 |= (1U << 15);
+    I2C1->CR1 &= ~(1U << 15);
+
+    I2C1->CR1  &= ~(1U << 0);  /* PE = 0 */
+
+    I2C1->CR2   = 42U;         /* APB1 = 42 MHz */
+    I2C1->CCR   = 210U;        /* 100 kHz       */
+    I2C1->TRISE = 43U;         /* max rise time */
+
+    I2C1->CR1  |= (1U << 0);   /* PE = 1 */
 }
