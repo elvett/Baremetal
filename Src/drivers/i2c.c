@@ -2,7 +2,7 @@
 #include "drivers/gpio.h"
 #include "drivers/rcc.h"
 
-void I2C1_init(void)
+void I2C1_Init(void)
 {
     RCC_AHB1_Enable(RCC_GPIOB); 
     RCC_APB1_Enable(RCC_I2C1); 
@@ -31,4 +31,25 @@ void I2C1_init(void)
     I2C1->TRISE = 43U;         /* max rise time */
 
     I2C1->CR1  |= (1U << 0);   /* PE = 1 */
+}
+
+void I2C1_Start(void){
+    I2C1->CR1 |= (1U << 8);
+    while(!(I2C1->SR1 & (1U << 0)));
+}
+
+void I2C1_Stop(void){
+    while(!(I2C1->SR1 & (1U << 2)));
+    I2C1->CR1 |= (1U << 9);
+}
+
+void I2C1_Write(uint8_t data){
+    while (!(I2C1->SR1 & (1U << 7)));
+    I2C1->DR = data;
+}
+
+void I2C1_Addres(uint8_t addr){
+    I2C1->DR = (addr << 1);
+    while (!(I2C1->SR1 & (1U << 1)));  
+    (void)I2C1->SR2;  
 }
