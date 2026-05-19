@@ -6,5 +6,6 @@
 #define OLED_ADDR  0x3CU
 
 void Oled_Command(uint8_t cmd);
+void Oled_Init();
 
 #endif
