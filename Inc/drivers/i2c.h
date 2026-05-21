@@ -19,13 +19,25 @@ typedef struct {
 
 #define I2C1  ((I2C_t *) I2C1_BASE)
 
-void I2C1_Init(void);
+/* --- CR1 --- */
+#define I2C_CR1_PE       (1U << 0)   // Peripheral Enable 
+#define I2C_CR1_START    (1U << 8)   // Start Generation 
+#define I2C_CR1_STOP     (1U << 9)   // Stop Generation 
+#define I2C_CR1_ACK      (1U << 10)  // Acknowledge Enable 
+#define I2C_CR1_SWRST    (1U << 15)  // Software Reset 
 
-void I2C1_Start(void);
-void I2C1_Stop(void);
-void I2C1_Addres(uint8_t addr);
-void I2C1_Write(uint8_t data);
-
-
+/* --- SR1 --- */
+#define I2C_SR1_SB       (1U << 0)   // Start Bit 
+#define I2C_SR1_ADDR     (1U << 1)   // Address sent 
+#define I2C_SR1_BTF      (1U << 2)   // Byte Transfer Finished 
+#define I2C_SR1_RXNE     (1U << 6)   // Receive register not empty (
+#define I2C_SR1_TXE      (1U << 7)   // Data register empty 
+void I2C_Init(void);
+void I2C_Start(void);
+void I2C_Stop(void);
+void I2C_Addres(uint8_t addr);
+void I2C_Write(uint8_t data);
+uint8_t I2C_Read_Ack(void);
+uint8_t I2C_Read_Nack(void);
 
 #endif

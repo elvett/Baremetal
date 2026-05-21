@@ -101,19 +101,19 @@ const FontChar Font6x8[] = {
 };
 
 void Oled_Command(uint8_t cmd){
-    I2C1_Start();
-    I2C1_Addres(OLED_ADDR_WRITE);
-    I2C1_Write(0x00);
-    I2C1_Write(cmd);
-    I2C1_Stop();
+    I2C_Start();
+    I2C_Addres(OLED_ADDR_WRITE);
+    I2C_Write(0x00);
+    I2C_Write(cmd);
+    I2C_Stop();
 }
 
 void Oled_Data(uint8_t cmd){
-    I2C1_Start();
-    I2C1_Addres(OLED_ADDR_WRITE);
-    I2C1_Write(0x40);
-    I2C1_Write(cmd);
-    I2C1_Stop();
+    I2C_Start();
+    I2C_Addres(OLED_ADDR_WRITE);
+    I2C_Write(0x40);
+    I2C_Write(cmd);
+    I2C_Stop();
 }
 
 void Oled_Init(void)
