@@ -49,7 +49,7 @@ void I2C1_Write(uint8_t data){
 }
 
 void I2C1_Addres(uint8_t addr){
-    I2C1->DR = (addr << 1);
+    I2C1->DR = addr;
     while (!(I2C1->SR1 & (1U << 1)));  
     (void)I2C1->SR2;  
 }
