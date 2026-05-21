@@ -55,3 +55,14 @@ void I2C_Addres(uint8_t addr) {
     while (!(I2C1->SR1 & I2C_SR1_ADDR)); 
     (void)I2C1->SR2;
 }
+uint8_t I2C_Read_Ack(void){
+    I2C1->CR1 |= I2C_CR1_ACK;
+    while (!(I2C1->SR1 & I2C_SR1_RXNE));
+    return (uint8_t)I2C1->DR;
+}
+
+uint8_t I2C_Read_Nack(void){
+    I2C1->CR1 &= ~I2C_CR1_ACK;
+    while (!(I2C1->SR1 & I2C_SR1_RXNE));
+    return (uint8_t)I2C1->DR;
+}
