@@ -46,3 +46,21 @@ void SystemInit(void)
     RCC_CFGR |= (2U << 0);            /* SW = PLL             */
     while ((RCC_CFGR & (3U << 2)) != (2U << 2)) {}  /* SWS = PLL */
 }
+
+
+void delay_ms(uint32_t ms)
+{
+    if (ms == 0) return;
+
+    SysTick->LOAD = 168000U - 1U;
+    SysTick->VAL  = 0U;
+    
+    SysTick->CTRL = SYS_TICK_CLKSOURCE | SYS_TICK_ENABLE;
+
+    for (uint32_t i = 0; i < ms; i++)
+    {
+        while (!(SysTick->CTRL & SYS_TICK_COUNTFLAG));
+    }
+
+    SysTick->CTRL = 0U;
+}
