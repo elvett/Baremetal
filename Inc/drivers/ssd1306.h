@@ -11,6 +11,7 @@ typedef struct {
 extern const FontChar Font6x8[];
 
 #define OLED_ADDR  0x3C   
+#define OLED_ADDR_WRITE   (OLED_ADDR << 1)
 
 void Oled_DrawChar(char c);
 void Oled_Command(uint8_t cmd);
