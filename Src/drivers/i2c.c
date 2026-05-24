@@ -1,6 +1,8 @@
 #include "drivers/i2c.h"
 #include "drivers/gpio.h"
 #include "drivers/rcc.h"
+#include "system.h"
+
 
 void I2C_Init(void)
 {
@@ -40,14 +42,16 @@ void I2C_Start(void) {
     while (!(I2C1->SR1 & I2C_SR1_SB));
 }
 
-void I2C_Stop(void) {
-    while (!(I2C1->SR1 & I2C_SR1_BTF));
+void I2C_Stop(void)
+{
     I2C1->CR1 |= I2C_CR1_STOP;
+    delay_ms(1);
 }
 
 void I2C_Write(uint8_t data) {
     while (!(I2C1->SR1 & I2C_SR1_TXE));
     I2C1->DR = data;
+    while (!(I2C1->SR1 & I2C_SR1_TXE));
 }
 
 void I2C_Addres(uint8_t addr) {
