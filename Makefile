@@ -23,12 +23,14 @@ BUILD_DIR = build
 ######################################
 # C sources
 C_SOURCES = \
+Src/system.c \
 Src/main.c \
-Src/ssd1306.c \
 Src/drivers/gpio.c \
 Src/drivers/led.c \
 Src/drivers/rcc.c \
-Src/drivers/i2c.c
+Src/drivers/i2c.c \
+Src/drivers/ssd1306.c \
+Src/drivers/bme280.c 
 
 # ASM sources
 ASM_SOURCES = \
