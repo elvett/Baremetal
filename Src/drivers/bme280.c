@@ -62,6 +62,14 @@ static uint32_t BME280_CompensatePress(int32_t raw_press)
 
 uint8_t BME280_Init(void)
 {
+    if (BME280_ReadReg(BME280_REG_ID) != BME280_CHIP_ID_VALUE) return 1;
+
+    BME280_WriteReg(BME280_REG_RESET, 0xB6U);
+    delay_ms(10);
+
+    BME280_WriteReg(BME280_REG_CTRL_MEAS, 0x24U); 
+    BME280_WriteReg(BME280_REG_CONFIG,    0x00U); 
+
     return 0;
 }
 
