@@ -22,11 +22,23 @@ static int32_t t_fine;
 
 void BME280_WriteReg(uint8_t reg, uint8_t value)
 {
+    I2C_Start();
+    I2C_Addres(BME280_ADDR_WRITE);
+    I2C_Write(reg);
+    I2C_Write(value);
+    I2C_Stop();
 }
 
 static uint8_t BME280_ReadReg(uint8_t reg)
 {
-    return 0;
+    I2C_Start();
+    I2C_Addres(BME280_ADDR_WRITE);
+    I2C_Write(reg);
+    I2C_Start();
+    I2C_Addres(BME280_ADDR_READ);
+    uint8_t value = I2C_Read_Nack();
+    I2C_Stop();
+    return value;
 }
 
 
