@@ -3,6 +3,7 @@
 
 #include <stdint.h>
 
+#define GPIOA_BASE  (0x40020000U)
 #define GPIOB_BASE  (0x40020000U + 0x0400U)
 #define GPIOD_BASE  (0x40020000U + 0x0C00U)
 
