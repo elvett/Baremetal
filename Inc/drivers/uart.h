@@ -28,6 +28,7 @@ typedef struct {
 } USART_t;
 
 void Uart_Init(void);
-uint8_t Uart_ReceiveChar();
-
+void Uart_SendChar(uint8_t ch);
+uint8_t Uart_ReceiveChar(void);
+char* UART_ReadString(char *buffer, uint32_t max_len);
 #endif

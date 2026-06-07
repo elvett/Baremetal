@@ -24,8 +24,38 @@ void Uart_Init(void){
     USART2->CR1 |= (USART_CR1_UE | USART_CR1_TE | USART_CR1_RE);
 }
 
+void Uart_SendChar(uint8_t ch)
+{
+    while (!(USART2->SR & USART_SR_TXE));
+    USART2->DR = (uint32_t)ch;
+}
+
 uint8_t Uart_ReceiveChar(void)
 {
     while (!(USART2->SR & USART_SR_RXNE));
     return (uint8_t)(USART2->DR & 0xFFU);
+}
+
+char* UART_ReadString(char *buffer, uint32_t max_len)
+{
+    uint32_t i = 0;
+    while (i < (max_len - 1)) 
+    {
+        char c = (char)Uart_ReceiveChar();
+        
+        if (c == '\r' || c == '\n') 
+        {
+            Uart_SendChar('\r');
+            Uart_SendChar('\n');
+            break; 
+        }
+        
+        Uart_SendChar((uint8_t)c);
+
+        buffer[i] = c;
+        i++;
+    }
+    buffer[i] = '\0';
+
+    return buffer;
 }
