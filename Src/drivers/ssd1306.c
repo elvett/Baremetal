@@ -181,3 +181,34 @@ void Oled_Clear(void)
         }
     }
 }
+
+void Oled_ClearLine(uint8_t page)
+{
+    if (page > 7) return;
+    Oled_SetCursor(0, page);
+    for (uint8_t col = 0; col < 128; col++)
+    {
+        Oled_Data(0x00);
+    }
+}
+
+void Oled_PrintLine(uint8_t x, uint8_t page, const char *str)
+{
+    if (page > 7) return;
+    
+    Oled_SetCursor(x, page);
+    uint8_t col = x;
+    
+    /* Печатаем саму строку */
+    while (*str)
+    {
+        Oled_DrawChar(*str++);
+        col += 6;
+    }
+
+    while (col < 128)
+    {
+        Oled_Data(0x00);
+        col++;
+    }
+}

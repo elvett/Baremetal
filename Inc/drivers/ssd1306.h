@@ -20,5 +20,7 @@ void Oled_Init(void);
 void Oled_SetCursor(uint8_t x, uint8_t page);
 void Oled_Print(uint8_t x, uint8_t page, const char *str);
 void Oled_Clear(void);
+void Oled_ClearLine(uint8_t page);
+void Oled_PrintLine(uint8_t x, uint8_t page, const char *str);
 
 #endif
