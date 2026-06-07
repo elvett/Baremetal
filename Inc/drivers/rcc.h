@@ -20,6 +20,7 @@ typedef enum {
 } RCC_AHB1_t;
 
 typedef enum {
+    RCC_TIM7   = (1U << 5),
     RCC_USART2 = (1U << 17),
     RCC_I2C1 = (1U << 21),
     RCC_I2C2 = (1U << 22),
