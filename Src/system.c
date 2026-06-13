@@ -13,17 +13,17 @@
 
 void SystemInit(void)
 {
-    /* 1. Flash latency — до підняття частоти */
+    /* 1. Flash latency */
     FLASH_ACR = (1 << 8)  |   /* prefetch enable      */
                 (1 << 9)  |   /* instruction cache     */
                 (1 << 10) |   /* data cache            */
                 5U;           /* 5 wait states         */
 
-    /* 2. PWR — увімкнути тактування і виставити Scale 1 */
+    /* 2. PWR  Scale 1 */
     RCC_APB1ENR |= (1U << 28);         /* PWREN                */
     PWR_CR      |= (3U << 14);         /* VOS = Scale 1        */
 
-    /* 3. HSI вже увімкнений після reset — чекаємо готовності */
+    /* 3. HSI  */
     while (!(RCC_CR & (1U << 1))) {}   /* HSIRDY               */
 
     /* 4. PLLCFGR: M=8, N=168, P=2, source=HSI, Q=7 */
@@ -33,7 +33,7 @@ void SystemInit(void)
                   (0U   << 22) |   /* PLLSRC = HSI         */
                   (7U   << 24);    /* PLLQ = 7 (USB 48MHz) */
 
-    /* 5. Увімкнути PLL і чекати готовності */
+    /* 5.  PLL  */
     RCC_CR |= (1U << 24);              /* PLLON                */
     while (!(RCC_CR & (1U << 25))) {}  /* PLLRDY               */
 
@@ -42,7 +42,6 @@ void SystemInit(void)
                (5U << 10) |   /* PPRE1 = /4  →  42 MHz */
                (4U << 13);    /* PPRE2 = /2  →  84 MHz */
 
-    /* 7. Перемкнути SYSCLK на PLL */
     RCC_CFGR |= (2U << 0);            /* SW = PLL             */
     while ((RCC_CFGR & (3U << 2)) != (2U << 2)) {}  /* SWS = PLL */
 }
