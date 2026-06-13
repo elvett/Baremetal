@@ -1,5 +1,6 @@
 #ifndef I2C_H
 #define I2C_H
+
 #include <stdint.h>
 
 #define I2C1_BASE  0x40005400UL
@@ -30,14 +31,16 @@ typedef struct {
 #define I2C_SR1_SB       (1U << 0)   // Start Bit 
 #define I2C_SR1_ADDR     (1U << 1)   // Address sent 
 #define I2C_SR1_BTF      (1U << 2)   // Byte Transfer Finished 
-#define I2C_SR1_RXNE     (1U << 6)   // Receive register not empty (
+#define I2C_SR1_RXNE     (1U << 6)   // Receive register not empty 
 #define I2C_SR1_TXE      (1U << 7)   // Data register empty 
-void I2C_Init(void);
-void I2C_Start(void);
-void I2C_Stop(void);
-void I2C_Addres(uint8_t addr);
-void I2C_Write(uint8_t data);
+#define I2C_SR1_AF       (1U << 10)  // Acknowledge Failure (Добавлено для защиты от зависания)
+
+void    I2C_Init(void);
+void    I2C_Start(void);
+void    I2C_Stop(void);
+uint8_t I2C_Addres(uint8_t addr);
+void    I2C_Write(uint8_t data);
 uint8_t I2C_Read_Ack(void);
 uint8_t I2C_Read_Nack(void);
 
-#endif
+#endif /* I2C_H */
