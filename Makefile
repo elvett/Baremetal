@@ -30,6 +30,9 @@ Src/drivers/led.c \
 Src/drivers/rcc.c \
 Src/drivers/i2c.c \
 Src/drivers/ssd1306.c \
+Src/drivers/button.c \
+Src/drivers/uart.c \
+Src/drivers/timer.c \
 Src/drivers/bme280.c 
 
 # ASM sources

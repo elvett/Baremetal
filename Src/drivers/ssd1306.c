@@ -199,13 +199,12 @@ void Oled_PrintLine(uint8_t x, uint8_t page, const char *str)
     Oled_SetCursor(x, page);
     uint8_t col = x;
     
-    /* Печатаем саму строку */
     while (*str)
     {
         Oled_DrawChar(*str++);
         col += 6;
     }
-
+    
     while (col < 128)
     {
         Oled_Data(0x00);

@@ -4,7 +4,7 @@ void GPIO_Init(GPIO_t *port, GPIO_Config_t *config)
 {
     uint32_t pin = (uint32_t)config->pin;
 
-    /* MODER — FIX(bug): явний каст до uint32_t перед зсувом, захист від UB */
+    /* MODER */
     port->MODER &= ~(0x3UL << (pin * 2U));
     port->MODER |=  ((uint32_t)config->mode << (pin * 2U));
 
